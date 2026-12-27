@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hug yourself</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var theme = localStorage.getItem('hug-yourself-theme');
+    document.documentElement.setAttribute('data-theme', theme === 'navy' ? 'navy' : 'green');
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
     --mint: #7ec8a4;
@@ -15,6 +21,35 @@
     --text: #3a5a4a;
     --text-light: #7aaa8a;
     --bg: #f0faf4;
+    --card: #ffffff;
+    --placeholder: #b8d4c0;
+    --muted: #b8d4c0;
+    --delete-idle: #c8d8cc;
+    --shadow: rgba(126,200,164,0.12);
+    --shadow-soft: rgba(126,200,164,0.08);
+    --feather: #7ec8a4;
+    --feather-fill: rgba(126,200,164,0.15);
+    --mint-hover: #4a9e7a;
+  }
+
+  [data-theme="navy"] {
+    --mint: #7a9cc9;
+    --mint-light: #9bb4d4;
+    --mint-pale: #1c3154;
+    --mint-deep: #d4e2f5;
+    --white: #ffffff;
+    --text: #eef3fa;
+    --text-light: #c3d0e4;
+    --bg: #101c33;
+    --card: #1a2c4a;
+    --placeholder: #9aafc8;
+    --muted: #9aafc8;
+    --delete-idle: #7d91ab;
+    --shadow: rgba(8, 16, 32, 0.35);
+    --shadow-soft: rgba(8, 16, 32, 0.28);
+    --feather: #9bb4d4;
+    --feather-fill: rgba(122, 156, 201, 0.18);
+    --mint-hover: #5d82b3;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,10 +112,10 @@
   }
 
   .input-wrapper {
-    background: white;
+    background: var(--card);
     border-radius: 20px;
     padding: 16px 20px;
-    box-shadow: 0 2px 16px rgba(126,200,164,0.12);
+    box-shadow: 0 2px 16px var(--shadow);
     display: flex;
     gap: 12px;
     align-items: flex-end;
@@ -101,7 +136,7 @@
   }
 
   textarea::placeholder {
-    color: #b8d4c0;
+    color: var(--placeholder);
     font-size: 0.88rem;
   }
 
@@ -119,7 +154,7 @@
     transition: background 0.2s, transform 0.15s;
   }
 
-  .send-btn:hover { background: var(--mint-deep); transform: scale(1.05); }
+  .send-btn:hover { background: var(--mint-hover); transform: scale(1.05); }
   .send-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   .send-btn svg { color: white; }
 
@@ -149,11 +184,11 @@
   }
 
   .record-card {
-    background: white;
+    background: var(--card);
     border-radius: 16px;
     padding: 18px 20px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 12px rgba(126,200,164,0.08);
+    box-shadow: 0 2px 12px var(--shadow-soft);
     animation: fadeIn 0.4s ease;
   }
 
@@ -259,7 +294,7 @@
 
   .record-time {
     font-size: 0.68rem;
-    color: #b8d4c0;
+    color: var(--muted);
     letter-spacing: 0.04em;
   }
 
@@ -289,7 +324,7 @@
 
   .action-btn.delete {
     border-color: transparent;
-    color: #c8d8cc;
+    color: var(--delete-idle);
     padding: 4px 8px;
   }
 
@@ -321,14 +356,96 @@
     text-align: center;
     padding: 14px;
     font-size: 0.62rem;
-    color: #b8d4c0;
+    color: var(--text-light);
     background: linear-gradient(transparent, var(--bg) 40%);
     letter-spacing: 0.04em;
+  }
+
+  .feather-svg path {
+    stroke: var(--feather);
+  }
+
+  .feather-svg path:first-of-type {
+    fill: var(--feather-fill);
+  }
+
+  .theme-switch {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .theme-switch-label {
+    font-size: 0.62rem;
+    color: var(--text);
+    letter-spacing: 0.06em;
+    line-height: 14px;
+    padding-top: 1px;
+    white-space: nowrap;
+  }
+
+  .theme-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .theme-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    display: block;
+  }
+
+  .theme-dot-green { background: #7ec8a4; }
+  .theme-dot-navy { background: #1e3a5f; }
+
+  .theme-option-label {
+    font-size: 0.58rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .theme-option.active .theme-dot {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--mint-deep);
+  }
+
+  .theme-option.active .theme-option-label {
+    font-weight: 700;
+  }
+
+  [data-theme="navy"] .theme-dot-navy {
+    border-color: #9bb4d4;
   }
 
 </style>
 </head>
 <body>
+
+<div class="theme-switch" role="group" aria-label="背景の色">
+  <span class="theme-switch-label">背景の色</span>
+  <button type="button" class="theme-option" data-theme="green" aria-label="みどり" onclick="setTheme('green')">
+    <span class="theme-dot theme-dot-green"></span>
+    <span class="theme-option-label">みどり</span>
+  </button>
+  <button type="button" class="theme-option" data-theme="navy" aria-label="あお" onclick="setTheme('navy')">
+    <span class="theme-dot theme-dot-navy"></span>
+    <span class="theme-option-label">あお</span>
+  </button>
+</div>
 
 <header>
   <div class="header-top">
@@ -378,7 +495,7 @@
   </div>
 </div>
 
-<div class="footer-note">※このアプリはAIによるシミュレーションです。深刻な悩みがある場合は専門家にご相談ください。</div>
+<div class="footer-note">※深刻な悩みがある場合は、専門家にご相談ください</div>
 
 <script>
 let records = JSON.parse(localStorage.getItem('hug-yourself-ja') || '[]').map(r => ({
@@ -489,6 +606,26 @@ function renderRecords() {
   `).join('');
 }
 
+function setTheme(theme) {
+  const next = theme === 'navy' ? 'navy' : 'green';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('hug-yourself-theme', next);
+  document.querySelectorAll('.theme-option').forEach(btn => {
+    const selected = btn.dataset.theme === next;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+  });
+}
+
+const placeholders = [
+  '今日どんな気持ち？',
+  'ひとことだけでもいいよ',
+  '誰にも言わなかったことは？'
+];
+document.getElementById('input').placeholder =
+  placeholders[Math.floor(Math.random() * placeholders.length)];
+
+setTheme(localStorage.getItem('hug-yourself-theme'));
 renderRecords();
 </script>
 </body>

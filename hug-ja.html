@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hug yourself</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mint: #7ec8a4;
+    --mint-light: #b8e0cc;
+    --mint-pale: #e8f5ef;
+    --mint-deep: #4a9e7a;
+    --white: #ffffff;
+    --text: #3a5a4a;
+    --text-light: #7aaa8a;
+    --bg: #f0faf4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header {
+    width: 100%;
+    max-width: 600px;
+    padding: 44px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 1.9rem;
+    color: var(--mint-deep);
+    letter-spacing: 0.06em;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  /* Voice button */
+  .voice-area {
+    margin-top: 10px;
+  }
+
+  .voice-btn {
+    background: none;
+    border: 1px solid var(--mint-light);
+    border-radius: 24px;
+    padding: 7px 18px;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    letter-spacing: 0.06em;
+    transition: all 0.25s;
+  }
+
+  .voice-btn:hover {
+    background: var(--mint-pale);
+    color: var(--mint-deep);
+    border-color: var(--mint);
+  }
+
+  .voice-btn.playing {
+    background: var(--mint-pale);
+    color: var(--mint-deep);
+    border-color: var(--mint);
+  }
+
+  .voice-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mint);
+    flex-shrink: 0;
+  }
+
+  .voice-btn.playing .voice-dot {
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* Feather SVG */
+  .feather-svg {
+    width: 26px;
+    height: 26px;
+    opacity: 0.85;
+  }
+
+  /* Input area */
+  .input-area {
+    width: 100%;
+    max-width: 600px;
+    padding: 0 20px;
+    margin-top: 10px;
+  }
+
+  .input-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 16px rgba(126,200,164,0.12);
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: transparent;
+    line-height: 1.7;
+    min-height: 48px;
+    max-height: 120px;
+  }
+
+  textarea::placeholder {
+    color: #b8d4c0;
+    font-size: 0.88rem;
+  }
+
+  .send-btn {
+    background: var(--mint);
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .send-btn:hover { background: var(--mint-deep); transform: scale(1.05); }
+  .send-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+  .send-btn svg { color: white; }
+
+  .privacy-note {
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-light);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Records */
+  .records-section {
+    width: 100%;
+    max-width: 600px;
+    padding: 24px 20px 100px;
+  }
+
+  .records-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .record-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 12px rgba(126,200,164,0.08);
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .record-user {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .record-user-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--mint-pale);
+    border: 1.5px solid var(--mint-light);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .record-user-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .record-ai {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .record-ai-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    opacity: 0.7;
+  }
+
+  .record-ai-text {
+    font-size: 0.88rem;
+    color: var(--mint-deep);
+    line-height: 1.9;
+  }
+
+  .loading-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .loading-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mint-light);
+    animation: dot 1.2s infinite;
+  }
+
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dot {
+    0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .record-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .record-time {
+    font-size: 0.68rem;
+    color: #b8d4c0;
+    letter-spacing: 0.04em;
+  }
+
+  .record-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .action-btn {
+    background: none;
+    border: 1px solid var(--mint-light);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.70rem;
+    cursor: pointer;
+    color: var(--text-light);
+    font-family: inherit;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .action-btn:hover {
+    background: var(--mint-pale);
+    color: var(--mint-deep);
+  }
+
+  .action-btn.delete {
+    border-color: transparent;
+    color: #c8d8cc;
+    padding: 4px 8px;
+  }
+
+  .action-btn.delete:hover {
+    border-color: #ffb3b3;
+    color: #e08080;
+    background: #fff5f5;
+  }
+
+  .saved-badge {
+    font-size: 0.70rem;
+    color: var(--mint);
+    letter-spacing: 0.06em;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 0;
+    color: var(--text-light);
+    font-size: 0.82rem;
+    line-height: 2.2;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-note {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    font-size: 0.62rem;
+    color: #b8d4c0;
+    background: linear-gradient(transparent, var(--bg) 40%);
+    letter-spacing: 0.04em;
+  }
+
+  /* Hidden audio element — replace src with your recorded file in Cursor */
+  /* <audio id="welcomeAudio" src="/public/audio/hug-welcome.mp3" preload="auto"></audio> */
+</style>
+</head>
+<body>
+
+<!-- 
+  音声ファイルの差し替え方（Cursor）:
+  1. Pixel 9で「ここに置いていっていいよ」を録音
+  2. public/audio/hug-welcome.mp3 として保存
+  3. 下の audio タグのコメントを外す
+-->
+<audio id="welcomeAudio" src="" preload="auto"></audio>
+
+<header>
+  <div class="header-top">
+    <!-- Cursorでの差し替え: <img src="/public/hane.png" width="26" alt=""> -->
+    <svg class="feather-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 10 C70 20, 85 40, 80 70 C75 85, 60 90, 50 90 C40 90, 30 80, 35 65 C40 50, 55 45, 50 10Z" stroke="#7ec8a4" stroke-width="2" fill="rgba(126,200,164,0.15)"/>
+      <path d="M50 10 L50 90" stroke="#7ec8a4" stroke-width="1.5"/>
+      <path d="M50 30 C60 35, 72 38, 78 45" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
+      <path d="M50 45 C60 48, 70 52, 74 60" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
+      <path d="M50 30 C40 35, 32 38, 28 45" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
+      <path d="M50 45 C40 48, 34 52, 32 60" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
+    </svg>
+    <h1>hug yourself</h1>
+  </div>
+  <p class="subtitle">ここに置いていっていいよ</p>
+
+  <!-- 音声ボタン: 録音ファイルを入れたら自動で機能します -->
+  <div class="voice-area">
+    <button class="voice-btn" id="voiceBtn" onclick="playWelcome()">
+      <span class="voice-dot"></span>
+      声を聴く
+    </button>
+  </div>
+</header>
+
+<div class="input-area">
+  <div class="input-wrapper">
+    <textarea
+      id="input"
+      placeholder="今日どんな気持ち？"
+      rows="2"
+      oninput="autoResize(this)"
+      onkeydown="handleKey(event)"
+    ></textarea>
+    <button class="send-btn" id="sendBtn" onclick="submit()" disabled>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+  <p class="privacy-note">あなたの言葉は安全に保管され、誰にも共有されません</p>
+</div>
+
+<div class="records-section">
+  <div class="records-header">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </svg>
+    <span>これまでの記録</span>
+  </div>
+  <div id="recordsList"></div>
+  <div class="empty-state" id="emptyState">
+    気持ちを書いてみて<br>ここに残しておけるから
+  </div>
+</div>
+
+<div class="footer-note">※このアプリはAIによるシミュレーションです。深刻な悩みがある場合は専門家にご相談ください。</div>
+
+<script>
+let records = JSON.parse(localStorage.getItem('hug-yourself-ja') || '[]');
+
+// 音声再生
+function playWelcome() {
+  const audio = document.getElementById('welcomeAudio');
+  const btn = document.getElementById('voiceBtn');
+
+  // 音声ファイルがまだない場合は何もしない
+  if (!audio.src || audio.src === window.location.href) return;
+
+  if (audio.paused) {
+    audio.play();
+    btn.classList.add('playing');
+    btn.querySelector('.voice-dot').nextSibling.textContent = ' 再生中…';
+    audio.onended = () => {
+      btn.classList.remove('playing');
+      btn.querySelector('span:last-child') && (btn.innerHTML = '<span class="voice-dot"></span>声を聴く');
+    };
+  } else {
+    audio.pause();
+    audio.currentTime = 0;
+    btn.classList.remove('playing');
+    btn.innerHTML = '<span class="voice-dot"></span>声を聴く';
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  document.getElementById('sendBtn').disabled = el.value.trim() === '';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    submit();
+  }
+}
+
+async function submit() {
+  const input = document.getElementById('input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  document.getElementById('sendBtn').disabled = true;
+  input.value = '';
+  input.style.height = 'auto';
+
+  const record = {
+    id: Date.now(),
+    text,
+    aiText: null,
+    saved: false,
+    time: new Date().toISOString()
+  };
+  records.unshift(record);
+  renderRecords();
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: `あなたは「hug yourself」というアプリの、静かで温かい存在です。
+
+ユーザーが気持ちを書いてきたとき、必ず「受け取ったよ。」という言葉から始めてください。
+その後に、たった一言だけ、その人の気持ちに寄り添う言葉を添えてください。
+
+ルール：
+・解決しようとしない
+・アドバイスしない
+・評価しない
+・ただ、そっと受け取る
+・合計2文以内
+・短く、静かに`,
+        messages: [{ role: "user", content: text }]
+      })
+    });
+
+    const data = await response.json();
+    record.aiText = data.content?.[0]?.text || '受け取ったよ。';
+  } catch {
+    record.aiText = '受け取ったよ。';
+  }
+
+  renderRecords();
+}
+
+function saveRecord(id) {
+  const r = records.find(r => r.id === id);
+  if (r) {
+    r.saved = true;
+    saveToStorage();
+    renderRecords();
+  }
+}
+
+function deleteRecord(id) {
+  records = records.filter(r => r.id !== id);
+  saveToStorage();
+  renderRecords();
+}
+
+function saveToStorage() {
+  const saved = records.filter(r => r.saved);
+  localStorage.setItem('hug-yourself-ja', JSON.stringify(saved));
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function renderRecords() {
+  const list = document.getElementById('recordsList');
+  const empty = document.getElementById('emptyState');
+
+  if (records.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  list.innerHTML = records.map(r => `
+    <div class="record-card">
+      <div class="record-user">
+        <div class="record-user-icon"></div>
+        <div class="record-user-text">${escHtml(r.text)}</div>
+      </div>
+      <div class="record-ai">
+        <svg class="record-ai-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10 C70 20, 85 40, 80 70 C75 85, 60 90, 50 90 C40 90, 30 80, 35 65 C40 50, 55 45, 50 10Z" stroke="#7ec8a4" stroke-width="3" fill="rgba(126,200,164,0.2)"/>
+          <path d="M50 10 L50 90" stroke="#7ec8a4" stroke-width="2"/>
+        </svg>
+        <div class="record-ai-text">
+          ${r.aiText
+            ? escHtml(r.aiText)
+            : `<div class="loading-dots"><span></span><span></span><span></span></div>`}
+        </div>
+      </div>
+      ${r.aiText ? `
+      <div class="record-footer">
+        <span class="record-time">${formatTime(r.time)}</span>
+        <div class="record-actions">
+          ${r.saved
+            ? `<span class="saved-badge">✓ 保存済み</span>`
+            : `<button class="action-btn" onclick="saveRecord(${r.id})">残す</button>`}
+          <button class="action-btn delete" onclick="deleteRecord(${r.id})">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+            </svg>
+          </button>
+        </div>
+      </div>` : ''}
+    </div>
+  `).join('');
+}
+
+renderRecords();
+</script>
+</body>
+</html>
