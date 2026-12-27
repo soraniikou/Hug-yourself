@@ -19,12 +19,12 @@
     --mint-deep: #4a9e7a;
     --white: #ffffff;
     --text: #3a5a4a;
-    --text-light: #7aaa8a;
+    --text-light: #4d735f;
     --bg: #f0faf4;
     --card: #ffffff;
-    --placeholder: #b8d4c0;
-    --muted: #b8d4c0;
-    --delete-idle: #c8d8cc;
+    --placeholder: #5d826c;
+    --muted: #4f7562;
+    --delete-idle: #6a8b78;
     --shadow: rgba(126,200,164,0.12);
     --shadow-soft: rgba(126,200,164,0.08);
     --feather: #7ec8a4;
@@ -39,12 +39,12 @@
     --mint-deep: #d4e2f5;
     --white: #ffffff;
     --text: #eef3fa;
-    --text-light: #c3d0e4;
+    --text-light: #d5e0f0;
     --bg: #101c33;
     --card: #1a2c4a;
-    --placeholder: #9aafc8;
-    --muted: #9aafc8;
-    --delete-idle: #7d91ab;
+    --placeholder: #c5d3e6;
+    --muted: #c5d3e6;
+    --delete-idle: #b7c6db;
     --shadow: rgba(8, 16, 32, 0.35);
     --shadow-soft: rgba(8, 16, 32, 0.28);
     --feather: #9bb4d4;
@@ -56,18 +56,20 @@
 
   body {
     font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 18px;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    overflow-x: hidden;
   }
 
   header {
     width: 100%;
     max-width: 600px;
-    padding: 44px 24px 16px;
+    padding: 72px 24px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -90,7 +92,7 @@
   }
 
   .subtitle {
-    font-size: 0.75rem;
+    font-size: 18px;
     color: var(--text-light);
     letter-spacing: 0.1em;
     margin-top: 2px;
@@ -98,9 +100,12 @@
 
   /* Feather SVG */
   .feather-svg {
-    width: 26px;
-    height: 26px;
-    opacity: 0.85;
+    width: 52px;
+    height: 52px;
+    opacity: 0.9;
+    flex-shrink: 0;
+    transform: rotate(-28deg);
+    transform-origin: 55% 82%;
   }
 
   /* Input area */
@@ -127,17 +132,17 @@
     outline: none;
     resize: none;
     font-family: 'Zen Kaku Gothic New', sans-serif;
-    font-size: 0.95rem;
+    font-size: 14.4px;
     color: var(--text);
     background: transparent;
     line-height: 1.7;
-    min-height: 48px;
-    max-height: 120px;
+    min-height: 52px;
+    max-height: 140px;
   }
 
   textarea::placeholder {
     color: var(--placeholder);
-    font-size: 0.88rem;
+    font-size: 14.4px;
   }
 
   .send-btn {
@@ -160,7 +165,7 @@
 
   .privacy-note {
     text-align: center;
-    font-size: 0.68rem;
+    font-size: 15px;
     color: var(--text-light);
     margin-top: 8px;
     letter-spacing: 0.04em;
@@ -170,14 +175,14 @@
   .records-section {
     width: 100%;
     max-width: 600px;
-    padding: 24px 20px 100px;
+    padding: 24px 20px 112px;
   }
 
   .records-header {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.75rem;
+    font-size: 15px;
     color: var(--text-light);
     margin-bottom: 14px;
     letter-spacing: 0.08em;
@@ -237,7 +242,7 @@
   }
 
   .record-user-text {
-    font-size: 0.95rem;
+    font-size: 18px;
     color: var(--text);
     line-height: 1.7;
   }
@@ -258,7 +263,7 @@
   }
 
   .record-ai-text {
-    font-size: 0.88rem;
+    font-size: 18px;
     color: var(--mint-deep);
     line-height: 1.9;
   }
@@ -293,7 +298,7 @@
   }
 
   .record-time {
-    font-size: 0.68rem;
+    font-size: 15px;
     color: var(--muted);
     letter-spacing: 0.04em;
   }
@@ -309,7 +314,7 @@
     border: 1px solid var(--mint-light);
     border-radius: 20px;
     padding: 4px 14px;
-    font-size: 0.70rem;
+    font-size: 15px;
     cursor: pointer;
     color: var(--text-light);
     font-family: inherit;
@@ -335,8 +340,8 @@
   }
 
   .saved-badge {
-    font-size: 0.70rem;
-    color: var(--mint);
+    font-size: 15px;
+    color: var(--mint-deep);
     letter-spacing: 0.06em;
   }
 
@@ -344,7 +349,7 @@
     text-align: center;
     padding: 48px 0;
     color: var(--text-light);
-    font-size: 0.82rem;
+    font-size: 18px;
     line-height: 2.2;
     letter-spacing: 0.06em;
   }
@@ -354,8 +359,8 @@
     bottom: 0;
     width: 100%;
     text-align: center;
-    padding: 14px;
-    font-size: 0.62rem;
+    padding: 14px 16px;
+    font-size: 15px;
     color: var(--text-light);
     background: linear-gradient(transparent, var(--bg) 40%);
     letter-spacing: 0.04em;
@@ -371,20 +376,21 @@
 
   .theme-switch {
     position: fixed;
-    top: 14px;
-    right: 16px;
+    top: 12px;
+    right: 12px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
     z-index: 10;
+    max-width: calc(100vw - 24px);
   }
 
   .theme-switch-label {
-    font-size: 0.62rem;
+    font-size: 15px;
     color: var(--text);
     letter-spacing: 0.06em;
-    line-height: 14px;
-    padding-top: 1px;
+    line-height: 16px;
+    padding-top: 0;
     white-space: nowrap;
   }
 
@@ -398,6 +404,8 @@
     padding: 0;
     cursor: pointer;
     font-family: inherit;
+    min-width: 3.2em;
+    overflow: visible;
   }
 
   .theme-dot {
@@ -412,11 +420,14 @@
   .theme-dot-navy { background: #1e3a5f; }
 
   .theme-option-label {
-    font-size: 0.58rem;
+    display: block;
+    font-size: 15px;
     color: var(--text);
     letter-spacing: 0.04em;
     font-weight: 400;
-    line-height: 1;
+    line-height: 1.2;
+    white-space: nowrap;
+    visibility: visible;
   }
 
   .theme-option.active .theme-dot {
@@ -449,14 +460,22 @@
 
 <header>
   <div class="header-top">
-    <!-- Cursorでの差し替え: <img src="/public/hane.png" width="26" alt=""> -->
-    <svg class="feather-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M50 10 C70 20, 85 40, 80 70 C75 85, 60 90, 50 90 C40 90, 30 80, 35 65 C40 50, 55 45, 50 10Z" stroke="#7ec8a4" stroke-width="2" fill="rgba(126,200,164,0.15)"/>
-      <path d="M50 10 L50 90" stroke="#7ec8a4" stroke-width="1.5"/>
-      <path d="M50 30 C60 35, 72 38, 78 45" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
-      <path d="M50 45 C60 48, 70 52, 74 60" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
-      <path d="M50 30 C40 35, 32 38, 28 45" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
-      <path d="M50 45 C40 48, 34 52, 32 60" stroke="#7ec8a4" stroke-width="1" opacity="0.6"/>
+    <!-- Cursorでの差し替え: <img src="/public/hane.png" width="52" alt=""> -->
+    <svg class="feather-svg" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M52 7 C58 16 63 27 61 40 C59 54 52 66 43 74 C39 77 36 78 34 78 C31 72 26 64 23 54 C19 41 20 27 27 17 C33 9 43 5 52 7Z" stroke="#7ec8a4" stroke-width="1.45" fill="rgba(126,200,164,0.16)" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M50 10 C46 26 41 46 35 77" stroke="#7ec8a4" stroke-width="1.65" stroke-linecap="round"/>
+      <path d="M48.5 20 C54 19 58 22 61 27" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M47.5 22 C41 19 35 20 30 25" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M46 30 C53 30 58 34 61 40" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M45 32 C38 29 31 31 26 37" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M43.5 41 C50 42 55 47 57 54" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M42.5 43 C36 41 29 44 25 50" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M41 52 C46 55 50 60 51 66" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M40 54 C35 53 30 56 27 61" stroke="#7ec8a4" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M38.5 63 C42 66 44 70 44.5 74" stroke="#7ec8a4" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M37.5 65 C34 65 31 68 29.5 72" stroke="#7ec8a4" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M35 77 C33.5 83 32.5 88 32 93" stroke="#7ec8a4" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M29.4 91 C30.8 94.2 34.2 94.4 35.8 91.4" stroke="#7ec8a4" stroke-width="1.35" stroke-linecap="round"/>
     </svg>
     <h1>hug yourself</h1>
   </div>
